@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: .
+    container_name: wallet-ui
+    ports:
+      - "4200:4200"
+    volumes:
+      - .:/app
+      - /app/node_modules

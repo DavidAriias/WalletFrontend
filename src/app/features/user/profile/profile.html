@@ -1,0 +1,108 @@
+<div class="min-h-screen bg-slate-50">
+
+  <div class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">
+          Mi perfil
+        </h1>
+
+        <p class="text-slate-500">
+          Bienvenido a tu wallet
+        </p>
+      </div>
+
+      <button
+        (click)="onLogout()"
+        class="bg-red-500 text-white px-4 py-2 rounded-xl hover:bg-red-600 transition"
+      >
+        Cerrar sesión
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    @if (loading) {
+      <div class="bg-white rounded-2xl shadow p-6 mb-8 animate-pulse">
+        <p class="text-slate-400">Cargando información del usuario...</p>
+      </div>
+    }
+
+    <!-- ERROR -->
+    @if (error) {
+      <div class="bg-red-50 text-red-600 rounded-2xl p-6 mb-8">
+        No se pudo cargar el perfil del usuario
+      </div>
+    }
+
+    <!-- USER INFO -->
+    @if (user) {
+      <div class="bg-white rounded-2xl shadow p-6 mb-8">
+
+        <h2 class="font-semibold text-slate-900 mb-4">
+          Información del usuario
+        </h2>
+
+        <div class="space-y-3 text-slate-700">
+
+          <p>
+            <strong>Email:</strong>
+            {{ user.email }}
+          </p>
+
+          <p>
+            <strong>ID:</strong>
+            {{ user.id }}
+          </p>
+
+          <p>
+            <strong>Estado:</strong>
+
+            @if (user.is_active) {
+              <span class="text-green-600 font-medium">Activo</span>
+            } @else {
+              <span class="text-red-600 font-medium">Inactivo</span>
+            }
+
+          </p>
+
+        </div>
+      </div>
+    }
+
+    <!-- Quick actions -->
+    <div class="grid md:grid-cols-2 gap-4">
+
+      <a
+        (click)="onGoToPaymentMethods()"
+        class="bg-white rounded-2xl shadow p-6 hover:shadow-md transition"
+      >
+        <h3 class="font-semibold text-slate-900">
+          Métodos de pago
+        </h3>
+
+        <p class="text-slate-500 text-sm mt-1">
+          Ver y administrar métodos
+        </p>
+      </a>
+
+      <a
+      (click)="onCreatePaymentMethod()"
+        class="bg-white rounded-2xl shadow p-6 hover:shadow-md transition"
+      >
+        <h3 class="font-semibold text-slate-900">
+          Agregar método
+        </h3>
+
+        <p class="text-slate-500 text-sm mt-1">
+          Registrar nuevo método
+        </p>
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

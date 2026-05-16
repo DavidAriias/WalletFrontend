@@ -1,0 +1,81 @@
+<div class="min-h-screen bg-slate-50 flex justify-center px-4 py-10">
+
+  <div class="w-full max-w-xl bg-white rounded-2xl shadow-lg p-8">
+
+    <!-- HEADER -->
+    <div class="flex items-center gap-4 mb-6">
+
+      <button
+        (click)="onBack()"
+        class="text-slate-700 hover:text-slate-900 transition"
+      >
+        ← Volver
+      </button>
+
+      <h1 class="text-2xl font-bold text-slate-900">
+        Registrar método de pago
+      </h1>
+
+    </div>
+
+    <!-- ERROR -->
+    @if (error) {
+      <div class="bg-red-50 text-red-600 text-sm rounded-lg px-4 py-3 mb-4">
+        Error al guardar el método de pago
+      </div>
+    }
+
+    <!-- FORM -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+
+      <!-- TYPE -->
+      <div>
+        <label class="block text-sm mb-2">Tipo</label>
+
+        <select formControlName="type" class="w-full rounded-xl border px-4 py-3">
+          <option value="Tarjeta">Tarjeta</option>
+          <option value="Cuenta bancaria">Cuenta bancaria</option>
+          <option value="CLABE">CLABE</option>
+        </select>
+      </div>
+
+      <!-- ALIAS -->
+      <div>
+        <label class="block text-sm mb-2">Alias</label>
+        <input formControlName="alias" class="w-full rounded-xl border px-4 py-3" />
+      </div>
+
+      <!-- INSTITUTION -->
+      <div>
+        <label class="block text-sm mb-2">Institución</label>
+        <input 
+        formControlName="institution" class="w-full rounded-xl border px-4 py-3" />
+      </div>
+
+      <!-- CURRENCY -->
+      <div>
+        <label class="block text-sm mb-2">Moneda</label>
+        <input
+        placeholder="MXN, USD" 
+        formControlName="currency" class="w-full rounded-xl border px-4 py-3" />
+      </div>
+
+      <!-- IDENTIFIER -->
+      <div>
+        <label class="block text-sm mb-2">Identificador</label>
+        <input formControlName="identifier" class="w-full rounded-xl border px-4 py-3" />
+      </div>
+
+      <!-- BUTTON -->
+      <button
+        type="submit"
+        [disabled]="form.invalid || loading"
+        class="w-full bg-slate-900 text-white py-3 rounded-xl disabled:opacity-50"
+      >
+        {{ loading ? 'Guardando...' : 'Guardar método' }}
+      </button>
+
+    </form>
+
+  </div>
+</div>

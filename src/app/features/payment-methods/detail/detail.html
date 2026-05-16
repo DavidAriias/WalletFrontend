@@ -1,0 +1,121 @@
+<div class="min-h-screen bg-slate-50 flex justify-center px-4 py-10">
+
+  <div class="w-full max-w-2xl">
+
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+
+      <!-- HEADER -->
+      <div class="flex justify-between items-start mb-8">
+
+        <div class="flex items-start gap-4">
+
+          <!-- BACK BUTTON -->
+          <button (click)="onBack()" class="text-slate-600 hover:text-slate-900 transition font-medium">
+            ← Volver
+          </button>
+
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">
+              Detalle del método de pago
+            </h1>
+
+            <p class="text-slate-500 text-sm mt-1">
+              Información del método registrado
+            </p>
+          </div>
+
+        </div>
+
+        @if (paymentMethod) {
+        <span class="px-3 py-1 rounded-full text-sm font-medium" [class.bg-green-50]="paymentMethod.is_active"
+          [class.text-green-600]="paymentMethod.is_active" [class.bg-red-50]="!paymentMethod.is_active"
+          [class.text-red-600]="!paymentMethod.is_active">
+          {{ paymentMethod.is_active ? 'Activo' : 'Inactivo' }}
+        </span>
+        }
+
+      </div>
+
+      <!-- LOADING -->
+      @if (loading) {
+      <div class="text-slate-500">
+        Cargando información...
+      </div>
+      }
+
+      <!-- ERROR -->
+      @if (error) {
+      <div class="bg-red-50 text-red-600 rounded-lg px-4 py-3 mb-4">
+        No se pudo cargar el método de pago
+      </div>
+      }
+
+      <!-- DATA -->
+      @if (paymentMethod) {
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-700">
+
+        <div>
+          <p class="text-sm text-slate-500">Tipo</p>
+          <p class="font-medium">{{ getTypeLabel(paymentMethod.type) }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-slate-500">Alias</p>
+          <p class="font-medium">{{ paymentMethod.alias }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-slate-500">Institución</p>
+          <p class="font-medium">{{ paymentMethod.institution }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-slate-500">Moneda</p>
+          <p class="font-medium">{{ paymentMethod.currency }}</p>
+        </div>
+
+        <div class="md:col-span-2">
+          <p class="text-sm text-slate-500">Identificador</p>
+          <p class="font-medium tracking-wider">
+            {{ paymentMethod.masked_identifier }}
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ACTION -->
+      <!-- ACTION -->
+      <div class="mt-10 flex justify-end">
+
+        <!-- LOADING STATE -->
+        @if (deactivating) {
+        <button disabled class="bg-red-400 text-white px-5 py-3 rounded-xl opacity-70 cursor-not-allowed">
+          Desactivando...
+        </button>
+        }
+
+        <!-- ACTIVE BUTTON -->
+        @if (!deactivating && paymentMethod.is_active) {
+        <button (click)="onDeactivate()" class="bg-red-500 text-white px-5 py-3 rounded-xl
+             hover:bg-red-600 transition font-medium">
+          Desactivar método
+        </button>
+        }
+
+        <!-- INACTIVE STATE -->
+        @if (paymentMethod && !paymentMethod.is_active && !deactivating) {
+        <div class="text-sm text-slate-500 italic">
+          Este método ya está desactivado
+        </div>
+        }
+
+      </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</div>
